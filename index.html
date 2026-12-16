@@ -78,6 +78,40 @@ section + section{border-top:1px solid var(--line)}
 .badge{display:inline-block;background:var(--soft);color:var(--amber);border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
 .menu-note{margin:20px 0 0;color:var(--muted);font-size:14px}
 
+/* Pemilih outlet + panel menu per outlet (pola Balisijuk) */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.picker{grid-template-columns:1fr}}
+.pick-btn{font-family:inherit;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:12px;width:100%}
+.pick-btn .pick-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:700;line-height:1.1}
+.pick-btn .pick-sub{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.pick-btn .pick-state{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-2);border:1.5px solid var(--green-2);border-radius:999px;padding:4px 10px;visibility:hidden}
+.pick-btn.active{border-color:var(--green-2);background:var(--soft)}
+.pick-btn.active .pick-state{visibility:visible}
+.menu-empty{margin-top:20px;border:1.5px dashed var(--line);border-radius:20px;padding:30px 22px;text-align:center;color:var(--muted);background:var(--card)}
+.menu-empty p{margin:0 auto;max-width:460px;font-size:15px}
+.menu-empty b{color:var(--ink)}
+.menu-panel{margin-top:28px}
+.menu-panel h3{font-size:clamp(28px,4.5vw,36px)}
+.panel-note{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:660px}
+.status-note{display:inline-block;margin-top:12px;background:var(--soft);color:var(--amber);border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:999px}
+.menu-panel .menu-list{margin-top:10px}
+.menu-panel .menu-list li{align-items:center}
+.menu-list li.group-head{grid-column:1/-1;border-bottom:none;padding:26px 0 2px;align-items:baseline}
+.menu-list li.group-head:first-child{padding-top:14px}
+.group-head h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.1;margin:0;color:var(--green-2)}
+.group-head .group-note{color:var(--muted);font-size:13px}
+.badge.example{background:transparent;color:var(--muted)}
+.menu-side{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.qty{display:inline-flex;align-items:center;gap:9px}
+.qty button{width:36px;height:36px;border-radius:999px;border:1.5px solid var(--green-2);background:transparent;color:var(--green-2);font-size:18px;font-weight:700;cursor:pointer;line-height:1;font-family:inherit}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty .n{min-width:18px;text-align:center;font-weight:800}
+.order-bar{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.order-sum{flex:1;min-width:210px;font-size:14.5px;color:var(--muted)}
+.order-sum b{color:var(--ink)}
+button.btn{font-family:inherit;cursor:pointer}
+.outlet-cta .btn-main{flex-basis:100%}
+
 .outlets{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:820px){.outlets{grid-template-columns:1fr}}
 .outlet{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
@@ -140,44 +174,38 @@ footer a{font-weight:700}
 <section id="menu">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Menu Unggulan</h2>
-      <p>Bintangnya lini <strong>CHIZU</strong> — minuman dingin berlapis foam keju lembut. Harga resmi silakan cek langsung di kedai.</p>
+      <h2>Menu per Outlet</h2>
+      <p>Setiap outlet dipesan lewat nomor WhatsApp-nya sendiri, jadi menunya tampil per outlet. Bintangnya lini <strong>CHIZU</strong> — minuman dingin berlapis foam keju lembut — dilengkapi contoh menu kafe pada umumnya. Pilih outlet tempat kamu mau pesan di bawah ini, atau ketuk tombol “Lihat Menu &amp; Pesan” di kartu outlet — nanti menu dan tombol pesannya menyesuaikan outlet yang kamu pilih.</p>
     </div>
-    <ul class="menu-list">
-      <li>
-        <div><span class="name">Chizu Matcha</span><span class="badge">Best Seller</span><br><span class="desc">Matcha hijau, foam keju, boba kenyal.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Chizu Red Velvet</span><span class="badge">Best Seller</span><br><span class="desc">Red velvet manis lembut dengan foam keju.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Brown Sugar Boba</span><br><span class="desc">Susu segar, lelehan gula aren, boba kenyal.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Kopi &amp; Varian Minuman</span><br><span class="desc">Pilihan kopi dan minuman lain di kedai.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Burger</span><br><span class="desc">Pasangan mengenyangkan segelas Chizu dingin.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Ayam Geprek</span><br><span class="desc">Ayam crispy digeprek sambal pedas.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Kentang Goreng</span><br><span class="desc">Camilan renyah buat dibagi rame-rame.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-      <li>
-        <div><span class="name">Pizza</span><br><span class="desc">Pizza personal dengan lelehan keju.</span></div>
-        <span class="price">harga di kedai</span>
-      </li>
-    </ul>
-    <p class="menu-note">Menu di atas terverifikasi dari papan menu, poster, dan ulasan publik Hanna.tea.</p>
+
+    <div class="picker" role="group" aria-label="Pilih outlet untuk melihat menu">
+      <button type="button" class="pick-btn" data-outlet="talago" aria-pressed="false">
+        <span><span class="pick-name">VII Koto Talago</span><span class="pick-sub">Outlet utama · Hana Istimewa · buka 10.00–22.00</span></span>
+        <span class="pick-state">Dipilih</span>
+      </button>
+      <button type="button" class="pick-btn" data-outlet="simalanggang" aria-pressed="false">
+        <span><span class="pick-name">Koto Baru Simalanggang</span><span class="pick-sub">Depan BRI · status outlet perlu konfirmasi</span></span>
+        <span class="pick-state">Dipilih</span>
+      </button>
+    </div>
+
+    <div class="menu-empty" id="menuEmpty">
+      <p><b>Menunya belum tampil nih.</b> Pilih salah satu outlet di atas dulu — begitu dipilih, menu outlet itu langsung muncul di sini, lengkap sama tombol pesannya.</p>
+    </div>
+
+    <div class="menu-panel" id="menuPanel" hidden>
+      <h3 id="menuTitle">Menu</h3>
+      <p class="panel-note"><strong>Menu Unggulan</strong> di bawah terverifikasi dari papan menu, poster, dan ulasan publik Hanna.tea. Item berlabel <strong>Contoh</strong> adalah contoh menu yang biasa ada di kafe, sebagai pelengkap demo — menu final per outlet menunggu konfirmasi pemilik, jadi daftar yang sama ditampilkan untuk kedua outlet. Harga resmi silakan cek langsung di kedai — atur jumlahnya dengan tombol + / −, lalu kirim pesananmu lewat WhatsApp outlet ini.</p>
+      <span class="status-note" id="menuStatus" hidden>Status outlet perlu konfirmasi — silakan tanyakan dulu lewat WhatsApp sebelum datang.</span>
+      <ul class="menu-list" id="menuList"></ul>
+      <div class="order-bar">
+        <div class="order-sum" id="orderSum" aria-live="polite"></div>
+        <a class="btn btn-wa" id="orderBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          <span id="orderBtnLabel">Tanya Menu via WA</span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -198,6 +226,7 @@ footer a{font-weight:700}
           <li>0822-8302-0433</li>
         </ul>
         <div class="outlet-cta">
+          <button type="button" class="btn btn-red btn-main outlet-menu-btn" data-outlet="talago">Lihat Menu &amp; Pesan</button>
           <a class="btn btn-wa" href="https://wa.me/6282283020433?text=Halo%20kak%2C%20saya%20mau%20pesan%20di%20Hanna.tea%20VII%20Koto%20Talago." target="_blank" rel="noopener">WhatsApp Outlet</a>
           <a class="btn btn-ghost" href="https://share.google/sjBLmGN7etNHrOyqQ" target="_blank" rel="noopener">Arah di Google Maps</a>
         </div>
@@ -211,8 +240,10 @@ footer a{font-weight:700}
           <li><strong>Buka sampai pukul 22.00</strong></li>
           <li><span class="star">★ 5,0</span> dari ulasan Google Maps</li>
           <li>0823-8664-7764</li>
+          <li><span class="status-note" style="margin-top:0">Status outlet perlu konfirmasi</span></li>
         </ul>
         <div class="outlet-cta">
+          <button type="button" class="btn btn-red btn-main outlet-menu-btn" data-outlet="simalanggang">Lihat Menu &amp; Pesan</button>
           <a class="btn btn-wa" href="https://wa.me/6282386647764?text=Halo%20kak%2C%20saya%20mau%20pesan%20di%20Hanna%20Tea%20Simalanggang." target="_blank" rel="noopener">WhatsApp Outlet</a>
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Hanna+Tea+Depan+BRI+Koto+Baru+Simalanggang+Lima+Puluh+Kota" target="_blank" rel="noopener">Arah di Google Maps</a>
         </div>
@@ -240,9 +271,153 @@ footer a{font-weight:700}
       <div>Hana Istimewa · Lima Puluh Kota, Sumatera Barat<br>
       <a href="https://www.instagram.com/hanaistimewa.id/" target="_blank" rel="noopener">Instagram @hanaistimewa.id</a></div>
     </div>
-    <p class="demo-note">Catatan: halaman ini adalah <strong>contoh demo</strong> untuk ditunjukkan kepada pemilik Hanna.tea, bukan website resmi. Ilustrasi di halaman ini adalah gambar orisinal bertema teh &amp; boba (bukan foto kedai). Data outlet, jam buka, dan menu disusun dari informasi publik Google Maps &amp; Instagram; menu final, harga, dan foto resmi menunggu konfirmasi pemilik.</p>
+    <p class="demo-note">Catatan: halaman ini adalah <strong>contoh demo</strong> untuk ditunjukkan kepada pemilik Hanna.tea, bukan website resmi. Ilustrasi di halaman ini adalah gambar orisinal bertema teh &amp; boba (bukan foto kedai). Data outlet, jam buka, dan menu unggulan disusun dari informasi publik Google Maps &amp; Instagram; menu pelengkap berlabel “Contoh” adalah contoh menu kafe umum. Menu final, harga, dan foto resmi menunggu konfirmasi pemilik.</p>
   </div>
 </footer>
 
+<script>
+(function(){
+  var OUTLETS={
+    talago:{name:'Hanna.tea VII Koto Talago',wa:'6282283020433',status:false},
+    simalanggang:{name:'Hanna.tea Koto Baru Simalanggang',wa:'6282386647764',status:true}
+  };
+  var GROUPS={
+    unggulan:{title:'Menu Unggulan',note:'Terverifikasi dari informasi publik Hanna.tea.'},
+    minuman:{title:'Minuman',note:'Contoh menu kafe umum, menunggu konfirmasi pemilik.'},
+    makanan:{title:'Makanan',note:'Contoh menu kafe umum, menunggu konfirmasi pemilik.'},
+    camilan:{title:'Camilan',note:'Contoh menu kafe umum, menunggu konfirmasi pemilik.'}
+  };
+  var ITEMS=[
+    {group:'unggulan',name:'Chizu Matcha',desc:'Matcha hijau, foam keju, boba kenyal.',badge:'Best Seller'},
+    {group:'unggulan',name:'Chizu Red Velvet',desc:'Red velvet manis lembut dengan foam keju.',badge:'Best Seller'},
+    {group:'unggulan',name:'Brown Sugar Boba',desc:'Susu segar, lelehan gula aren, boba kenyal.'},
+    {group:'unggulan',name:'Kopi & Varian Minuman',desc:'Pilihan kopi dan minuman lain di kedai.'},
+    {group:'unggulan',name:'Burger',desc:'Pasangan mengenyangkan segelas Chizu dingin.'},
+    {group:'unggulan',name:'Ayam Geprek',desc:'Ayam crispy digeprek sambal pedas.'},
+    {group:'unggulan',name:'Kentang Goreng',desc:'Camilan renyah buat dibagi rame-rame.'},
+    {group:'unggulan',name:'Pizza',desc:'Pizza personal dengan lelehan keju.'},
+    {group:'minuman',name:'Es Teh Manis',desc:'Teh melati dingin, manisnya pas.',badge:'Contoh'},
+    {group:'minuman',name:'Lemon Tea',desc:'Teh dingin dengan perasan lemon segar.',badge:'Contoh'},
+    {group:'minuman',name:'Matcha Latte',desc:'Matcha creamy dengan susu segar.',badge:'Contoh'},
+    {group:'minuman',name:'Taro Latte',desc:'Taro ungu lembut berpadu susu.',badge:'Contoh'},
+    {group:'minuman',name:'Es Coklat',desc:'Coklat pekat disajikan dingin.',badge:'Contoh'},
+    {group:'minuman',name:'Kopi Susu Gula Aren',desc:'Espresso, susu segar, dan gula aren.',badge:'Contoh'},
+    {group:'minuman',name:'Americano',desc:'Espresso hitam, bisa panas atau dingin.',badge:'Contoh'},
+    {group:'makanan',name:'Nasi Goreng',desc:'Nasi goreng gurih dengan telur.',badge:'Contoh'},
+    {group:'makanan',name:'Mie Goreng',desc:'Mie goreng bumbu kafe dengan sayuran.',badge:'Contoh'},
+    {group:'makanan',name:'Spaghetti',desc:'Spaghetti saus bolognese daging.',badge:'Contoh'},
+    {group:'makanan',name:'Chicken Katsu',desc:'Ayam crispy saus katsu dan nasi.',badge:'Contoh'},
+    {group:'camilan',name:'Roti Bakar Coklat Keju',desc:'Roti bakar hangat taburan coklat keju.',badge:'Contoh'},
+    {group:'camilan',name:'Pisang Goreng Coklat Keju',desc:'Pisang goreng renyah coklat keju.',badge:'Contoh'},
+    {group:'camilan',name:'Cireng',desc:'Cireng kenyal dengan sambal rujak.',badge:'Contoh'},
+    {group:'camilan',name:'Dimsum',desc:'Dimsum kukus isi ayam, saus cocol.',badge:'Contoh'}
+  ];
+  var current=null, cart={};
+  var list=document.getElementById('menuList');
+  var sum=document.getElementById('orderSum');
+  var btn=document.getElementById('orderBtn');
+  var btnLabel=document.getElementById('orderBtnLabel');
+
+  function renderItems(){
+    list.innerHTML='';
+    var lastGroup=null;
+    ITEMS.forEach(function(item,i){
+      if(item.group!==lastGroup){
+        lastGroup=item.group;
+        var head=document.createElement('li'); head.className='group-head';
+        var h=document.createElement('h4'); h.textContent=GROUPS[item.group].title;
+        var note=document.createElement('span'); note.className='group-note'; note.textContent=GROUPS[item.group].note;
+        head.appendChild(h); head.appendChild(note);
+        list.appendChild(head);
+      }
+      var qty=cart[i]||0;
+      var li=document.createElement('li');
+      var left=document.createElement('div');
+      var name=document.createElement('span'); name.className='name'; name.textContent=item.name;
+      left.appendChild(name);
+      if(item.badge){
+        var badge=document.createElement('span'); badge.className='badge'+(item.badge==='Contoh'?' example':''); badge.textContent=item.badge;
+        left.appendChild(badge);
+      }
+      left.appendChild(document.createElement('br'));
+      var desc=document.createElement('span'); desc.className='desc'; desc.textContent=item.desc;
+      left.appendChild(desc);
+      li.appendChild(left);
+
+      var side=document.createElement('div'); side.className='menu-side';
+      var price=document.createElement('span'); price.className='price'; price.textContent='harga di kedai';
+      side.appendChild(price);
+      var stepper=document.createElement('span'); stepper.className='qty';
+      var minus=document.createElement('button');
+      minus.type='button'; minus.textContent='−'; minus.disabled=qty===0;
+      minus.setAttribute('aria-label','Kurangi '+item.name);
+      minus.dataset.idx=i; minus.dataset.delta=-1;
+      var n=document.createElement('span'); n.className='n'; n.textContent=qty;
+      var plus=document.createElement('button');
+      plus.type='button'; plus.textContent='+';
+      plus.setAttribute('aria-label','Tambah '+item.name);
+      plus.dataset.idx=i; plus.dataset.delta=1;
+      stepper.appendChild(minus); stepper.appendChild(n); stepper.appendChild(plus);
+      side.appendChild(stepper);
+      li.appendChild(side);
+      list.appendChild(li);
+    });
+  }
+
+  function updateOrder(){
+    var outlet=OUTLETS[current];
+    var lines=[], total=0;
+    ITEMS.forEach(function(item,i){
+      if(cart[i]){ total+=cart[i]; lines.push('• '+cart[i]+'× '+item.name); }
+    });
+    if(total===0){
+      sum.innerHTML='<b>Belum ada yang dipilih.</b> Atur jumlah menu di atas, atau tanya dulu menu hari ini lewat WhatsApp outlet ini.';
+      btnLabel.textContent='Tanya Menu via WA';
+      btn.href='https://wa.me/'+outlet.wa+'?text='+encodeURIComponent('Halo kak, saya mau tanya menu '+outlet.name+' hari ini.');
+    }else{
+      sum.innerHTML='<b>'+total+' item</b> untuk '+outlet.name+'. Harga final dikonfirmasi di kedai — ketuk tombol di samping untuk mengirim pesananmu.';
+      btnLabel.textContent='Pesan via WhatsApp';
+      var text='Halo kak, saya mau pesan di '+outlet.name+':\n'+lines.join('\n')+'\nTerima kasih.';
+      btn.href='https://wa.me/'+outlet.wa+'?text='+encodeURIComponent(text);
+    }
+  }
+
+  function selectOutlet(key,scroll){
+    if(!OUTLETS[key]) return;
+    current=key; cart={};
+    document.querySelectorAll('.pick-btn').forEach(function(b){
+      var active=b.dataset.outlet===key;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',active?'true':'false');
+    });
+    document.getElementById('menuEmpty').hidden=true;
+    document.getElementById('menuPanel').hidden=false;
+    document.getElementById('menuTitle').textContent='Menu — '+OUTLETS[key].name;
+    document.getElementById('menuStatus').hidden=!OUTLETS[key].status;
+    renderItems();
+    updateOrder();
+    if(scroll){
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('menu').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    }
+  }
+
+  document.querySelectorAll('.pick-btn').forEach(function(b){
+    b.addEventListener('click',function(){ selectOutlet(b.dataset.outlet,false); });
+  });
+  document.querySelectorAll('.outlet-menu-btn').forEach(function(b){
+    b.addEventListener('click',function(){ selectOutlet(b.dataset.outlet,true); });
+  });
+  list.addEventListener('click',function(e){
+    var t=e.target.closest('button[data-delta]');
+    if(!t) return;
+    var idx=t.dataset.idx;
+    cart[idx]=Math.max(0,(cart[idx]||0)+parseInt(t.dataset.delta,10));
+    if(cart[idx]===0) delete cart[idx];
+    renderItems();
+    updateOrder();
+  });
+})();
+</script>
 </body>
 </html>
